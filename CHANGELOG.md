@@ -6,6 +6,8 @@ work lands; `scripts/release.sh` moves them under the new version.
 
 ## [Unreleased]
 
+## [0.6.4] - 2026-12-18
+
 ### Changed
 - Lopper is now signed with an Apple Developer ID and notarized by Apple. The DMG opens like any other Mac app, with no
   "Open Anyway" step on the first launch. Updating from inside the app, or with Homebrew, works as before.
