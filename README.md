@@ -171,9 +171,8 @@ Applications.
 brew install --cask zawalid/lopper/lopper    # or with Homebrew
 ```
 
-macOS blocks the first launch because Lopper is not signed with an Apple Developer ID. Open it once, then go to
-**System Settings, Privacy & Security, Open Anyway** (the same applies after a Homebrew install). The steps, updating and
-uninstalling are in the **[install guide](docs/install.md)**.
+Lopper is signed with a Developer ID and notarized by Apple, so it opens like any other Mac app, from the DMG or after a
+Homebrew install. Updating and uninstalling are in the **[install guide](docs/install.md)**.
 
 **Requirements:** macOS 14 or later, and git (`xcode-select --install`). The [GitHub CLI](https://cli.github.com)
 (`gh`) is optional and adds pull request based merge detection.
@@ -255,11 +254,11 @@ branch names left out unless you include them. You copy or save it yourself; Lop
 </details>
 
 <details>
-<summary><b>Why does macOS warn me on the first launch?</b></summary>
+<summary><b>Will macOS warn me on the first launch?</b></summary>
 
-The app is not signed with an Apple Developer ID, so macOS Gatekeeper blocks it the first time. Open it, then choose
-**Open Anyway** in System Settings, Privacy & Security; you only do this once. The
-[install guide](docs/install.md) has the steps. Lopper is open source, so you can read it or build it yourself.
+From version 0.6.4 it should not: the app is signed with a Developer ID and notarized by Apple. Older versions (0.6.2 and
+before) were not, so macOS asked you to choose **Open Anyway** in System Settings, Privacy & Security once; the
+[install guide](docs/install.md) has those steps. Lopper is open source, so you can read it or build it yourself.
 
 </details>
 

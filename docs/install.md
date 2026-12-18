@@ -8,7 +8,7 @@ a pull request.
 
 1. Open the [latest release](https://github.com/Zawalid/Lopper/releases/latest) and download `Lopper-<version>.dmg`.
 2. Open the DMG and drag **Lopper** onto **Applications**.
-3. Open Lopper from Applications. The first launch needs one extra step, see [the first launch](#the-first-launch).
+3. Open Lopper from Applications. macOS checks it and opens it, as with any app you download.
 
 You can check the download against the `Lopper-<version>.dmg.sha256` file on the same page:
 
@@ -18,21 +18,15 @@ shasum -a 256 -c Lopper-0.1.0.dmg.sha256
 
 ## The first launch
 
-Lopper is not signed with an Apple Developer ID, so macOS blocks it the first time ("Apple could not verify Lopper is
-free of malware"). You confirm it once and it never asks again:
+Since version 0.6.4 Lopper is signed with a Developer ID and notarized by Apple, so macOS opens it without extra steps.
+You may see the usual "downloaded from the Internet" question the first time; choose **Open**.
+
+Versions 0.6.2 and earlier were not signed that way. If you still have one of those, macOS blocks the first launch
+("Apple could not verify Lopper is free of malware"). Update to a newer version, or confirm it once:
 
 1. Open Lopper from Applications. When the warning appears, click **Done**. Do not choose Move to Trash.
-2. Open **System Settings**, then **Privacy & Security**, and scroll down to the Security section. It says Lopper was
-   blocked. Click **Open Anyway**, confirm with your password or Touch ID, then **Open**.
-
-On macOS 15 (Sequoia) and later this is the only way in; right-click, Open no longer works there. On macOS 14 you can
-also right-click Lopper in Applications, choose **Open**, then **Open** again.
-
-Prefer the Terminal? One line removes the quarantine flag and skips the warning:
-
-```bash
-xattr -dr com.apple.quarantine /Applications/Lopper.app
-```
+2. Open **System Settings**, then **Privacy & Security**, and scroll down to the Security section. Click **Open Anyway**,
+   confirm with your password or Touch ID, then **Open**.
 
 Lopper is open source, so you can also read exactly what it does or build it yourself.
 
@@ -42,8 +36,7 @@ Lopper is open source, so you can also read exactly what it does or build it you
 brew install --cask zawalid/lopper/lopper
 ```
 
-Homebrew does not remove the macOS quarantine flag, so the first launch needs the same one-time Open Anyway step as the
-download (the cask prints the reminder). Upgrade with `brew upgrade --cask lopper`.
+The cask installs the same notarized app as the download. Upgrade with `brew upgrade --cask lopper`.
 
 ## Build from source
 
@@ -57,7 +50,7 @@ scripts/make-dmg.sh       # build/Lopper.dmg (optional)
 ```
 
 Drag `build/Lopper.app` to Applications. A build from source is ad hoc signed on your own machine, so it opens without
-the first-launch steps above.
+any confirmation.
 
 ## Updating
 

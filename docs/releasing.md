@@ -37,20 +37,21 @@ The tag never has to move.
 
 ## Signing and notarization
 
-Today the app is ad hoc signed, so users do the one-time first-launch step in [install.md](install.md). To remove it you
-need an Apple Developer Program membership (99 USD a year) and a **Developer ID Application** certificate. Add these
-repository secrets and the same workflow signs and notarizes with no other change:
+Releases are signed with a Developer ID Application certificate and the DMG is notarized and stapled, as soon as these
+repository secrets exist (they do). Without them the same workflow still builds, ad hoc signed, and the release notes
+send people to the first-launch steps in [install.md](install.md).
 
 | Secret | What |
 |---|---|
-| `DEVELOPER_ID_P12` | the certificate and private key exported as a `.p12`, base64 encoded |
-| `DEVELOPER_ID_P12_PASSWORD` | the `.p12` password |
-| `DEVELOPER_ID_NAME` | `Developer ID Application: Your Name (TEAMID)` |
+| `SIGNING_P12` | the certificate and private key exported as a `.p12`, base64 encoded |
+| `SIGNING_P12_PASSWORD` | the `.p12` password |
+| `SIGNING_IDENTITY` | `Developer ID Application: Name (TEAMID)` |
 | `NOTARY_KEY_P8` | an App Store Connect API key (`.p8`), base64 encoded |
 | `NOTARY_KEY_ID`, `NOTARY_ISSUER_ID` | that key's id and the issuer id |
 
-The signing and notarization steps in the workflow have not been run yet; the first signed release is the test, so
-cut a pre-release (`0.2.0-beta.1`) first.
+`scripts/build-app.sh` re-signs Sparkle's helper programs inside the app with the same identity, the hardened runtime and
+a secure timestamp, because notarization rejects them otherwise. First proven locally and then on 0.6.4: notarized,
+stapled, and `spctl` reports "Notarized Developer ID" for the app inside the DMG and inside the update zip.
 
 ## Homebrew
 

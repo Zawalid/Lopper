@@ -9,7 +9,7 @@ const faq = [
   ['Git says it cannot delete a branch used by a worktree. What now?', 'A worktree has that branch checked out, so git protects it. Find the worktree with git worktree list, check it holds nothing you need, remove it, then delete the branch. The guide shows each step with real output.', '/guides/cannot-delete-branch-used-by-worktree/', 'Read the guide'],
   ['How do I clean up Claude Code worktrees?', 'Claude Code removes unchanged worktrees when a session ends and keeps the rest. List what is left with git worktree list, check each one for unmerged commits and uncommitted files, then remove it with git worktree remove. The guide covers locked and missing ones too.', '/guides/clean-up-claude-code-worktrees/', 'Read the guide'],
   ['Will it ever clean up on its own?', 'No. Rules and the weekly digest only offer a cleanup. Nothing is removed until you have reviewed the list and confirmed it, and everything goes to the Trash first.'],
-  ['Why does macOS warn me the first time?', 'The app is not signed with an Apple Developer ID, so Gatekeeper asks you to confirm it once. The steps are in the install section above. The source is open, so you can read it or build it yourself.'],
+  ['Will macOS warn me the first time?', 'Not from version 0.6.4: the app is signed with a Developer ID and notarized by Apple. Older versions were not, and asked you to choose Open Anyway once in System Settings, Privacy and Security. The source is open, so you can read it or build it yourself.'],
 ];
 ---
 <section class="faq" id="faq" aria-labelledby="faq-title">

@@ -17,16 +17,17 @@ have it) on your Mac.
 
 ## Why an in-app update is not blocked
 
-Lopper is not signed with an Apple Developer ID, so a copy downloaded from the web asks you to confirm it once. Sparkle
-downloads updates itself, so the new app carries no download flag and macOS does not ask again. Each update is checked
+A copy downloaded from the web carries a download flag that macOS checks on first launch (and, for versions before
+0.6.4, blocked). Sparkle downloads updates itself, so the new app carries no download flag and macOS does not ask. Each
+update is checked
 before it is installed: the zip is signed with an EdDSA key, and the app only accepts a signature that matches the
 public key inside it (`SUPublicEDKey`). An archive that was changed, or signed with another key, is refused with
 "The update is improperly signed".
 
 ## The one trade-off
 
-An app signed ad hoc (no Developer ID team) cannot load Sparkle's framework under the hardened runtime's library
-validation, and crashes at launch. Lopper therefore has the entitlement
+An app signed ad hoc (no team) cannot load Sparkle's framework under the hardened runtime's library validation, and
+crashes at launch, and the debug and source builds are signed that way. Lopper therefore keeps the entitlement
 `com.apple.security.cs.disable-library-validation`, which lets it load libraries signed by other identities. The app is
 not sandboxed and does not load plug-ins, and the only library it embeds is Sparkle.
 

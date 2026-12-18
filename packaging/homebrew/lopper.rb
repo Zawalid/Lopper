@@ -18,10 +18,4 @@ cask "lopper" do
     "~/Library/Caches/com.zawalid.lopper",
     "~/Library/Preferences/com.zawalid.lopper.plist",
   ]
-
-  caveats <<~EOS
-    Lopper is not signed with an Apple Developer ID, so macOS blocks it the first time you open it.
-    Choose Open Anyway in System Settings, Privacy & Security, or run:
-      xattr -dr com.apple.quarantine #{appdir}/Lopper.app
-  EOS
 end

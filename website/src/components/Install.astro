@@ -2,7 +2,6 @@
 import { links, version } from '../data/site';
 const brew = 'brew install --cask zawalid/lopper/lopper';
 const cli = 'brew install zawalid/lopper/lop';
-const xattr = 'xattr -dr com.apple.quarantine /Applications/Lopper.app';
 const build = 'git clone https://github.com/Zawalid/Lopper.git\ncd Lopper && scripts/build-app.sh';
 ---
 <section class="install" id="install" aria-labelledby="install-title" data-install>
@@ -31,8 +30,7 @@ const build = 'git clone https://github.com/Zawalid/Lopper.git\ncd Lopper && scr
         </div>
         <div class="step">
           <h3>The first launch</h3>
-          <p>Lopper is not signed with an Apple Developer ID, so macOS blocks the first launch. Open it once, then go to System Settings, Privacy and Security, and choose Open Anyway. You only do this once. Or skip the dialog with one command:</p>
-          <div class="cmd"><pre><code>{xattr}</code></pre><button class="cmd-copy" type="button" data-copy={xattr}>Copy</button></div>
+          <p>Lopper is signed with a Developer ID and notarized by Apple, so it opens like any other Mac app. Versions 0.6.2 and earlier were not, and macOS asked you to choose Open Anyway in System Settings, Privacy and Security once. Updating gets rid of that.</p>
         </div>
         <div class="step">
           <h3>Build it yourself</h3>

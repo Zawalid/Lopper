@@ -109,7 +109,7 @@ These are cheap now and expensive later.
 | 1 | Foundations | Settings architecture, localization, entitlements seam, diagnostics, icon and naming check |
 | 2 | Differentiators | Agents page, Disk page with in-place artifact cleanup, richer History |
 | 3 | Automation | Rules and schedule, notifications, the `lop` CLI |
-| 4 | Ship | Updates, website, licensing, pricing. Releases stay unsigned, with a documented first launch |
+| 4 | Ship | Updates, website, licensing, pricing. Releases are signed with a Developer ID and notarized (since 0.6.4) |
 | 5+ | Reach | Remote branches, GitLab, stash, more tools, teams (only if asked for) |
 
 ## 7. Open decisions

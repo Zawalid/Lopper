@@ -62,7 +62,7 @@ scripts/build-app.sh      # build/Lopper.app (ad hoc signed unless SIGN_IDENTITY
 scripts/make-dmg.sh       # build/Lopper.dmg
 ```
 
-Signing and notarization need an Apple Developer account. Set `SIGN_IDENTITY` to a "Developer ID Application: ..." name.
+A release build is signed by CI with the Developer ID certificate in the repository secrets. To sign locally, set `SIGN_IDENTITY` to a "Developer ID Application: ..." name; the script then also re-signs Sparkle with the hardened runtime.
 Releases are cut with `scripts/release.sh` and published by a workflow; see [releasing.md](releasing.md).
 
 ## Where things live
