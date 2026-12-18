@@ -34,7 +34,9 @@ final class TestConsole: Console, @unchecked Sendable {
 struct Harness {
     let repo: TestRepo
     let support: URL
-    static let fixedNow = Date(timeIntervalSince1970: 1_800_000_000)
+    /// Three months after the real clock, taken once. The worktrees the tests create get real file times, so a clock
+    /// fixed at a calendar date stops being "months ahead" of them as the real date catches up (it did, in December 2026).
+    static let fixedNow = Date().addingTimeInterval(90 * 86_400)
 
     init(foldersConfigured: Bool = true) throws {
         repo = try TestRepo()
